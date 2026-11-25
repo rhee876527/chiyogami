@@ -18,7 +18,7 @@ RUN echo -e "@tailwind base;\n@tailwind components;\n@tailwind utilities;" > /ap
 RUN npx tailwindcss -i /app/public/tailwind.css -o /app/public/output.css --minify
 
 # Stage 2: Build Go Application
-FROM golang:1.26-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /app
 
 # Go files and dependencies

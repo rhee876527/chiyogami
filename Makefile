@@ -60,8 +60,8 @@ build-embedded: check-versions
 check-versions:
 	@echo "Checking installed go and node versions..."
 	@GO_VERSION=$$(go version 2>/dev/null | grep -oE 'go[0-9]+\.[0-9]+' | sed 's/go//'); \
-	if [ "$$GO_VERSION" != "1.26" ]; then \
-		echo "WARNING: Go version 1.26 required, found $$GO_VERSION"; \
+	if [ "$$GO_VERSION" != "1.27" ]; then \
+		echo "WARNING: Go version 1.27 required, found $$GO_VERSION"; \
 		exit 1; \
 	fi
 	@NODE_VERSION=$$(node --version 2>/dev/null | sed 's/v//'); \
