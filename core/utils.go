@@ -26,9 +26,7 @@ func GenerateUniqueTitle() string {
 	letters := []rune("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
 	for {
 		b := make([]byte, 4)
-		if _, err := rand.Read(b); err != nil {
-			return "Error: failed to generate random bytes - " + err.Error()
-		}
+		rand.Read(b)
 		for i := range b {
 			b[i] = byte(letters[int(b[i])%len(letters)])
 		}
