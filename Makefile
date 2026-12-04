@@ -1,4 +1,4 @@
-.PHONY: build-standalone build-embedded check-versions clean
+.PHONY: build-standalone build-embedded build-css check-versions check-go-version check-node-version clean
 
 PROJECT := $(CURDIR)
 BINARY_STANDALONE := chiyogami-standalone
@@ -7,12 +7,14 @@ BUILD_DIR ?= $(shell mktemp -d)
 BUILD_DIR := $(BUILD_DIR)
 export BUILD_DIR
 
-build-standalone: check-versions
+build-css:
 	# Generate Tailwind CSS output
 	cd $(PROJECT)/frameworks && npm ci --silent
 	printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;' > $(PROJECT)/public/tailwind.css
 	cd $(PROJECT)/frameworks && npx tailwindcss -i $(PROJECT)/public/tailwind.css -o $(PROJECT)/public/output.css --minify
 
+
+build-standalone: check-go-version
 	# Build
 	cd $(PROJECT) && go mod tidy && CGO_ENABLED=1 CC=$(CC) GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o $(BINARY_STANDALONE) . 2>&1
 	chmod +x $(PROJECT)/$(BINARY_STANDALONE)
@@ -20,13 +22,8 @@ build-standalone: check-versions
 	@echo "Build complete: $(PROJECT)/$(BINARY_STANDALONE)"
 
 
-build-embedded: check-versions
+build-embedded: check-versions build-css
 	@echo "Building in $(BUILD_DIR)"
-
-	# Generate Tailwind CSS output
-	cd $(PROJECT)/frameworks && npm ci --silent
-	printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;' > $(PROJECT)/public/tailwind.css
-	cd $(PROJECT)/frameworks && npx tailwindcss -i $(PROJECT)/public/tailwind.css -o $(PROJECT)/public/output.css --minify
 
 	# Copy source files to build directory
 	mkdir -p $(BUILD_DIR)/public $(BUILD_DIR)/core $(BUILD_DIR)/db $(BUILD_DIR)/models
@@ -57,20 +54,26 @@ build-embedded: check-versions
 
 	@echo "Build complete: $(PROJECT)/$(BINARY_EMBEDDED)"
 
-check-versions:
-	@echo "Checking installed go and node versions..."
+check-versions: check-go-version check-node-version
+
+check-go-version:
+	@echo "Checking installed go version..."
 	@GO_VERSION=$$(go version 2>/dev/null | grep -oE 'go[0-9]+\.[0-9]+' | sed 's/go//'); \
 	if [ "$$GO_VERSION" != "1.27" ]; then \
 		echo "WARNING: Go version 1.27 required, found $$GO_VERSION"; \
 		exit 1; \
 	fi
+	@echo "Go version supported. OK"
+
+check-node-version:
+	@echo "Checking installed node version..."
 	@NODE_VERSION=$$(node --version 2>/dev/null | sed 's/v//'); \
 	NODE_MAJOR=$$(echo "$$NODE_VERSION" | cut -d. -f1); \
 	if [ "$$NODE_MAJOR" != "22" ]; then \
 		echo "WARNING: Node version 22 required, found $$NODE_VERSION"; \
 		exit 1; \
 	fi
-	@echo "Versions supported. OK"
+	@echo "Node version supported. OK"
 
 clean:
 	rm -f $(PROJECT)/$(BINARY_STANDALONE)

@@ -45,13 +45,6 @@ jobs:
         with:
           go-version: '1.27'
 
-      - name: Set up Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: frameworks/package-lock.json
-
       - name: Install ARM64 toolchain
         if: matrix.goos == 'linux' && matrix.goarch == 'arm64'
         run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
