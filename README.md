@@ -60,12 +60,12 @@ Releases contain 2 variants of portable go builds: `chiyogami-*` and `chiyogami-
 | PASTE_DEFAULT_EXPIRATION      | 24h  |    Valid time units are “ns”, “us” (or “µs”), “ms”, “s”, “m”, “h” or `"Never"`  |
 | MAX_CHAR_CONTENT  | 50000  | Maximum characters allowed in content body. Larger limits may offer reduced performance     |
 | DISABLE_RATE_LIMIT  | None  | Use `1` to disable rate limit     |
-| CREATE_PER_MIN  | 10  | No of paste creation, register, login, delete account & delete paste requests allowed per minute     |
+| CREATE_PER_MIN  | 10  | No of paste creation, register, login, delete account or delete paste requests allowed per minute     |
 | DATABASE_PATH  | None  | For local development use. Conflicts with docker volume paths.      |
 | DELETE_RETENTION | 90 | Number of days to keep soft-deleted pastes. Valid values: `1-99` |
 | COMPLEX_PASSWORD | None | Use `1` to activate. Requires complex password on user registration. Valid password: `Minimum 8 characters, including at least 1 lowercase, 1 uppercase, 1 number and 1 symbol.` |
 | ADMIN_CONTACT | None | Accepts email values. May be useful for moderation purposes. |
-| PORT | None | Customize default port. Ignored in Docker build. |
+| PORT | 8000 | Customize default port. Ignored in Docker build. |
 | ROBOTS_TXT | None | Use `1` to serve a robots.txt that blocks crawlers from search and listing endpoints. |
 
 #### Note about exposing /health to public
